@@ -8,7 +8,7 @@ const main = document.querySelector("main");
 
 const views = {
     Home: ``,   // empty on purpose: showHomeWelcome() adds the welcome message See Ln 293
-    Recipes: ``, // See Recipe Page Section Ln 684
+    Recipes: `<h1>Recipes<h1>`, // See Recipe Page Section Ln 684
     Pantry: `<h1>Pantry</h1>` // See Pantry Section Ln 305
 };
 
@@ -36,10 +36,9 @@ document.querySelector("nav").addEventListener("click", (event) => {
 //*************************End Dynamic Render Section******************************
 
 // ************************ Storage Helpers Section ************************
-// localStorage can only store text. So when we SAVE we turn our array into
-// JSON text (JSON.stringify), and when we LOAD we turn the text back into an
-// array (JSON.parse).
 
+// function loads the Stringify'd List and parses it so we can manipulate the list with Javascript. 
+// it also has error handling in case there's an issue parsing the data. 
 function loadList(storageKey) {
     const savedText = localStorage.getItem(storageKey);
 
@@ -61,6 +60,7 @@ function loadList(storageKey) {
     }
 }
 
+// Saves List to Local Storage
 function saveList(storageKey, list) {
     localStorage.setItem(storageKey, JSON.stringify(list));
 }
@@ -82,7 +82,7 @@ function saveRecipes(recipes) {
     saveList("recipes", recipes);
 }
 
-// Finds one pantry ingredient by its id (gives back undefined if not found)
+// Finds one pantry ingredient by its id + gives back undefined if not found
 function findPantryIngredient(ingredientId) {
     const ingredients = getPantryIngredients();
     return ingredients.find((ingredient) => ingredient.id === ingredientId);
@@ -107,10 +107,13 @@ function makeId() {
 
 // ************************ Unit Conversion Section ************************
 // Every unit the recipe form can use
+// Units are static but it could be interesting to allow for custom units if I 
+// developed this further in the future
 const RECIPE_UNITS = ["unit", "tsp", "tbsp", "cup", "ml", "g", "oz"];
 // Units a "measured" pantry ingredient can be stored in ("unit" is only for discrete)
 const MEASURED_UNITS = ["tsp", "tbsp", "cup", "ml", "g", "oz"];
 
+// ***** Unit Conversion Subsection *****
 // How many teaspoons are in 1 of each VOLUME unit
 const TSP_PER_UNIT = {
     tsp: 1,
@@ -892,7 +895,7 @@ function addRecipeIngredientRow(entry) {
     row.className = "recipe-ingredient-row";
     row.innerHTML = `
         <select class="row-ingredient" aria-label="Ingredient" required>${ingredientOptions}</select>
-        <input type="number" class="row-quantity" aria-label="Quantity" min="0.01" step="any" value="${entry.quantity}" required>
+        <input type="number" class="row-quantity" aria-label="Quantity" min="0.5" step="0.5" value="${entry.quantity}" required>
         <select class="row-unit" aria-label="Unit">${makeUnitOptions(RECIPE_UNITS)}</select>
         <button type="button" class="danger row-remove" title="Remove this ingredient">✕</button>
     `;
