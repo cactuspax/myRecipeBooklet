@@ -1,14 +1,39 @@
+<!-- 
+Name: Paxton Robertson
+Desc: Main landing page
+-->
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>My Digital Recipe Pantry</title>
+
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="styles.css" />
+
 </head>
 
 <body>
+    <header>
+        <h1>My Digital Recipe Pantry</h1>
+        <nav>
+            <button type="button" data-view="Home" aria-current="page">Home</button>
+            <button type="button" data-view="Recipes">Recipes</button>
+            <button type="button" data-view="Pantry">Pantry</button>
+        </nav>
+    </header>
 
+    <main>
+
+    </main>
+
+    <!-- Added: flash message box (success/error pop-up). script.js fills it in with showFlash() -->
+    <div id="flash" class="flash" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
 </body>
 
 </html>
