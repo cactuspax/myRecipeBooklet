@@ -1,6 +1,17 @@
 /*
 Name: Paxton Robertson
 Desc: Recipe Vault on a single-page app.
+
+Brief Overview (subject to small shifting):
+Dynamic Page Render Section - Lines 17-47
+Storage Helper Section - Lines 49-116
+Unit Conversion Section - Lines 120-185
+Formatting Section - Lines 186-275
+Flash Message Section - Lines 278-294
+Home Page Section - Lines 297-308
+Pantry Page Section - Lines 311-687
+Recipe Page Section - Lines 690-1194
+Added View Setup Section - Lines 1197-1231
 */
 
 // ************************ Render Different View Section ******************
@@ -8,7 +19,7 @@ const main = document.querySelector("main");
 
 const views = {
     Home: ``,   // empty on purpose: showHomeWelcome() adds the welcome message See Ln 293
-    Recipes: `<h1>Recipes<h1>`, // See Recipe Page Section Ln 684
+    Recipes: `<h1>Recipes</h1>`, // See Recipe Page Section Ln 684
     Pantry: `<h1>Pantry</h1>` // See Pantry Section Ln 305
 };
 
@@ -290,7 +301,7 @@ function showHomeWelcome() {
     welcome.className = "card welcome";
     welcome.innerHTML = `
         <h2>Welcome to your kitchen!</h2>
-        <p>Manage your pantry and recipes. Cook a recipe to automatically subtract ingredients.</p>
+        <p>Manage your pantry and recipes. Once your recipe is entered, in the recipe view page click 'Cook' to automatically subtract the ingredients for the recipe from your pantry.</p>
     `;
     main.prepend(welcome);
 }
@@ -441,7 +452,9 @@ function renderPantryForm() {
     formCard.innerHTML = `
         <h2>${title}</h2>
         ${existing ? `<p class="tip">You currently have ${formatAmount(existing.quantity, existing.unit)}. The amount below will be added to it.</p>` : ""}
-        <form id="pantryForm">
+        <!-- novalidate: step="0.5" makes the arrows move by 0.5, but the browser would then
+             block values like 0.25. handlePantrySubmit() checks the form instead. -->
+        <form id="pantryForm" novalidate>
             <div class="field">
                 <label for="ingName">Name</label>
                 <input type="text" id="ingName" value="${nameValue}" placeholder="e.g. Flour" required>
@@ -475,7 +488,7 @@ function renderPantryForm() {
 
                 <div class="field">
                     <label for="packageQty">${packageLabel}</label>
-                    <input type="number" id="packageQty" min="0" step="any" value="1" required>
+                    <input type="number" id="packageQty" min="0" step="0.5" value="1" required>
                 </div>
 
                 <div class="field">
@@ -498,7 +511,7 @@ function renderPantryForm() {
                     <div class="field">
                         <label for="servingAmount">Serving size</label>
                         <div class="inline">
-                            <input type="number" id="servingAmount" min="0" step="any" value="1" required>
+                            <input type="number" id="servingAmount" min="0" step="0.5" value="1" required>
                             <select id="servingUnit">${makeUnitOptions(MEASURED_UNITS)}</select>
                         </div>
                         <small class="tip">Check the nutrition label. Package quantity = number of servings, and
@@ -613,6 +626,16 @@ function handlePantrySubmit(event) {
     if (name === "") {
         showFlash("Please enter a name for the ingredient.", "error");
         return;
+    }
+
+    // The form uses "novalidate", so we check for empty amount boxes ourselves.
+    // ":enabled" skips the boxes in hidden (disabled) sections of the form.
+    const amountBoxes = document.querySelectorAll('#pantryForm input[type="number"]:enabled');
+    for (const box of amountBoxes) {
+        if (box.value.trim() === "") {
+            showFlash("Please fill in every amount box.", "error");
+            return;
+        }
     }
 
     // Work out the amount to add and the unit it is stored in
@@ -820,7 +843,9 @@ function renderRecipeForm(page) {
     page.innerHTML = `
         <section class="card">
             <h2>${title}</h2>
-            <form id="recipeForm">
+            <!-- novalidate: step="0.5" makes the arrows move by 0.5, but the browser would then
+                 block values like 0.25. handleRecipeSubmit() checks the form instead. -->
+            <form id="recipeForm" novalidate>
                 <div class="field">
                     <label for="formRecipeName">Recipe name</label>
                     <input type="text" id="formRecipeName" value="${nameValue}" placeholder="e.g. Pancakes" required>
@@ -895,7 +920,7 @@ function addRecipeIngredientRow(entry) {
     row.className = "recipe-ingredient-row";
     row.innerHTML = `
         <select class="row-ingredient" aria-label="Ingredient" required>${ingredientOptions}</select>
-        <input type="number" class="row-quantity" aria-label="Quantity" min="0.5" step="0.5" value="${entry.quantity}" required>
+        <input type="number" class="row-quantity" aria-label="Quantity" min="0" step="0.5" value="${entry.quantity}" required>
         <select class="row-unit" aria-label="Unit">${makeUnitOptions(RECIPE_UNITS)}</select>
         <button type="button" class="danger row-remove" title="Remove this ingredient">✕</button>
     `;
@@ -1216,4 +1241,5 @@ document.querySelector("nav").addEventListener("click", (event) => {
 
 // Set up the first page when the app loads
 setupView(currentView);
+
 // ************************ End Added View Setup Section *******************

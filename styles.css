@@ -5,11 +5,11 @@
     --ink: #2f2a26;
     --muted: #7a6f66;
     --line: #e8dfd3;
-    --tomato: #d9573b;
-    --tomato-dark: #b8432a;
-    --sage: #5e8a6b;
+    --STN-green: #1A5632;
+    --STN-green-dark: #1b561a;
+    --sage: #56501A;
     --sage-light: #e6f0e8;
-    --danger: #c0392b;
+    --danger: #941111;
     --radius: 12px;
     --shadow: 0 2px 10px rgba(60, 40, 20, 0.08);
 }
@@ -35,7 +35,7 @@ h3 {
 
 /* ===== Header and nav ===== */
 header {
-    background: var(--tomato);
+    background: var(--STN-green);
     color: white;
     padding: 18px 32px;
     display: flex;
@@ -68,7 +68,7 @@ nav button:hover {
 
 nav button[aria-current="page"] {
     background: white;
-    color: var(--tomato-dark);
+    color: var(--STN-green-dark);
     border-color: white;
 }
 
@@ -152,7 +152,7 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-    outline: 2px solid var(--tomato);
+    outline: 2px solid var(--STN-green);
     outline-offset: 1px;
 }
 
@@ -180,7 +180,7 @@ legend {
 }
 
 .tip.warning {
-    color: var(--tomato-dark);
+    color: var(--STN-green-dark);
 }
 
 .inline {
@@ -202,17 +202,17 @@ button {
     font: inherit;
     font-weight: 600;
     padding: 8px 16px;
-    border: 2px solid var(--tomato);
+    border: 2px solid var(--STN-green);
     border-radius: 999px;
-    background: var(--tomato);
+    background: var(--STN-green);
     color: white;
     cursor: pointer;
     transition: background 0.15s, transform 0.1s;
 }
 
 button:hover {
-    background: var(--tomato-dark);
-    border-color: var(--tomato-dark);
+    background: var(--STN-green-dark);
+    border-color: var(--STN-green-dark);
 }
 
 button:active {
@@ -226,7 +226,7 @@ button:disabled {
 
 button.secondary {
     background: white;
-    color: var(--tomato-dark);
+    color: var(--STN-green-dark);
 }
 
 button.secondary:hover {
@@ -378,12 +378,12 @@ button.danger:hover {
 
 .scale-buttons button {
     background: white;
-    color: var(--tomato-dark);
+    color: var(--STN-green-dark);
     padding: 4px 14px;
 }
 
 .scale-buttons button.active {
-    background: var(--tomato);
+    background: var(--STN-green);
     color: white;
 }
 
